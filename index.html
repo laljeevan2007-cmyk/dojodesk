@@ -226,7 +226,7 @@
     .quick-action-copy strong { display: block; font-size: 14px; }
     .quick-action-copy small { display: block; margin-top: 4px; color: #8d8d96; font-size: 11px; }
     .quick-arrow { color: #777780; font-size: 16px; }
-    .dashboard-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; margin-bottom: 14px; }
+    .dashboard-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-bottom: 14px; }
     .stat-card, .panel { border-color: #29292e; border-radius: 11px; background: #101012; }
     .stat-card { min-height: 124px; padding: 18px 19px; }
     .stat-head { color: #a1a1aa; font-size: 12px; font-weight: 700; letter-spacing: .45px; text-transform: uppercase; }
@@ -293,6 +293,20 @@
     .timeline-copy strong { display: block; font-size: 12px; }
     .timeline-copy span { display: block; margin-top: 3px; color: #96969f; font-size: 10px; }
     .timeline-time { padding-top: 2px; color: #96969f; font-size: 10px; white-space: nowrap; }
+    .dashboard-collection-panel, .dashboard-activity-panel, .dashboard-gradings-panel { margin-bottom: 14px; }
+    .dashboard-collection-panel .collection-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dashboard-quick-actions { margin-bottom: 14px; }
+    .dashboard-quick-actions .quick-deck-title { margin-bottom: 9px; }
+    .dashboard-activity-panel { padding: 16px; }
+    .recent-activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .recent-activity-card { display: flex; min-width: 0; align-items: flex-start; gap: 11px; padding: 13px; border: 1px solid #29292e; border-radius: 9px; background: #0b0b0d; }
+    .recent-activity-icon { display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; border-radius: 9px; color: #6faeff; background: #16283a; }
+    .recent-activity-icon.payment { color: #00d293; background: #10251e; }
+    .recent-activity-copy { min-width: 0; }
+    .recent-activity-copy span, .recent-activity-copy strong, .recent-activity-copy small { display: block; }
+    .recent-activity-copy span { color: #9999a2; font-size: 10px; font-weight: 650; text-transform: uppercase; }
+    .recent-activity-copy strong { overflow: hidden; margin-top: 4px; color: #f0f0f3; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .recent-activity-copy small { margin-top: 4px; color: #9999a2; font-size: 10px; line-height: 1.4; }
     .grading-empty { display: flex; min-height: 120px; flex-direction: column; align-items: center; justify-content: center; color: #9999a2; font-size: 12px; }
     .grading-empty button { margin-top: 8px; border: 0; color: #ff3540; background: transparent; font-size: 12px; }
     .coming-soon { min-height: 240px; display: grid; place-content: center; text-align: center; }
@@ -464,7 +478,7 @@
     .mobile-more-menu { display: contents; }
     @media (max-width: 1000px) {
       .sidebar { width: 155px; flex-basis: 155px; }
-      .dashboard-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .dashboard-panels { grid-template-columns: minmax(0, 1.3fr) minmax(240px, .9fr); }
       .growth { display: none; }
     }
@@ -494,10 +508,10 @@
       .page-heading > div { min-width: 0; }
       .page-heading .button { flex: 0 0 auto; max-width: 130px; white-space: normal; }
       .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-      .dashboard-stats > :nth-child(5) { grid-column: 1 / -1; }
       .stat-card { min-width: 0; }
       .dashboard-overdue-heading { align-items: flex-start; flex-direction: column; gap: 6px; padding: 13px; }
-      .dashboard-panels { gap: 10px; }
+      .recent-activity-grid { grid-template-columns: 1fr; }
+      .dashboard-collection-panel .collection-metrics { grid-template-columns: 1fr; }
       .collection-panel, .today-panel, .activity-panel, .grading-panel { grid-column: 1; grid-row: auto; }
       .overdue-student summary { grid-template-columns: minmax(0, 1fr) auto; gap: 7px 10px; padding: 11px 12px; }
       .overdue-student-name { grid-column: 1 / -1; }
@@ -506,10 +520,13 @@
       .overdue-details { grid-template-columns: minmax(0, 1fr); padding: 12px; }
       .overdue-wa-actions { grid-column: 1; align-items: flex-start; flex-direction: column; }
       .quick-deck { padding: 12px; }
-      .quick-actions { grid-template-columns: 1fr; gap: 7px; }
-      .quick-action { min-height: 52px; padding: 8px 10px; }
-      .quick-action-copy strong { font-size: 13px; }
-      .quick-action-copy small { font-size: 10px; }
+      .dashboard-quick-actions { padding: 0; border: 0; background: transparent; }
+      .dashboard-quick-actions .quick-deck-title { margin-bottom: 8px; }
+      .quick-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      .quick-action { min-height: 66px; padding: 7px 4px; flex-direction: column; justify-content: center; gap: 5px; text-align: center; }
+      .quick-action-icon { width: 24px; height: 24px; flex-basis: 24px; font-size: 13px; }
+      .quick-action-copy strong { font-size: 10px; line-height: 1.2; }
+      .quick-action-copy small, .quick-arrow { display: none; }
       h1 { font-size: 24px; }
       .subtitle { font-size: 12px; }
       .stat-card { min-height: 112px; padding: 14px; }
@@ -1327,10 +1344,9 @@
         <article class="stat-card"><div class="stat-head"><span>Monthly fee due</span><span class="stat-icon" style="background:#fff0f1;color:#df6269">◷</span></div><div class="stat-value">${outstanding}</div><div class="stat-foot">Students to follow up</div></article>
       </div>`;
     }
-    function dashboardOverduePanel() {
-      const overdueStudents = data.students.map(item => ({ item, balance: feeReminderBalance(item) }))
-        .filter(row => row.balance.total > 0)
-        .sort((a, b) => b.balance.total - a.balance.total || a.item.name.localeCompare(b.item.name));
+    function dashboardOverduePanel(overdueStudents = data.students.map(item => ({ item, balance: feeReminderBalance(item) }))
+      .filter(row => row.balance.total > 0)
+      .sort((a, b) => b.balance.total - a.balance.total || a.item.name.localeCompare(b.item.name))) {
       const totalDue = overdueStudents.reduce((sum, row) => sum + row.balance.total, 0);
       const rows = overdueStudents.map(({ item, balance }) => {
         const monthlyRows = balance.monthly.map(row =>
@@ -1352,63 +1368,82 @@
         </details>`;
       }).join("");
       return `<section class="panel dashboard-overdue-panel">
-        <div class="dashboard-overdue-heading"><div><div class="panel-title">Overdue Fee Details</div><div class="panel-subtitle">Expand a student to see month-by-month dues and all unpaid other fees.</div></div><div>${overdueStudents.length} students · ${money(totalDue)} due</div></div>
+        <div class="dashboard-overdue-heading"><div><div class="panel-title">Overdue Fee Details</div><div class="panel-subtitle">Expand a student to see month-by-month dues and all unpaid other fees.</div></div><div>${overdueStudents.length} ${overdueStudents.length === 1 ? "student" : "students"} · ${money(totalDue)} due</div></div>
         <div class="dashboard-overdue-list">${rows || `<div class="overdue-empty">No unpaid fees right now.</div>`}</div>
       </section>`;
     }
     function dashboard() {
-      const monthlySummaries = data.students.map(item => monthlyFeeSummary(item));
-      const monthlyCollected = monthlySummaries.reduce((sum, item) => sum + item.paid, 0);
-      const scheduled = monthlySummaries.reduce((sum, item) => sum + item.target, 0);
-      const pending = monthlySummaries.reduce((sum, item) => sum + item.due, 0);
-      const collectionRate = scheduled ? Math.min(100, Math.round(monthlyCollected / scheduled * 100)) : 0;
-      const recent = [
-        ...data.attendance.map(row => ({ kind: "attendance", date: row.date, studentId: row.studentId, status: row.status })),
-        ...data.payments.map(row => ({ kind: "payment", date: row.date, studentId: row.studentId, amount: row.amount, type: row.type, method: row.method }))
-      ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+      const activeStudents = data.students.filter(item => studentDirectoryStatus(item) === "Active");
+      const blockedStudents = data.students.filter(item => studentDirectoryStatus(item) === "Blocked");
+      const todayAttendance = activeStudents.map(item =>
+        attendanceRecordFor(item.id, isoToday, ALL_ATTENDANCE_LOCATIONS, ALL_ATTENDANCE_BATCHES)
+      );
+      const presentCount = todayAttendance.filter(record => record?.status === "Present").length;
+      const attendancePercent = activeStudents.length ? Math.round(presentCount / activeStudents.length * 100) : 0;
+      const overdueStudents = data.students.map(item => ({ item, balance: feeReminderBalance(item) }))
+        .filter(row => row.balance.total > 0)
+        .sort((a, b) => b.balance.total - a.balance.total || a.item.name.localeCompare(b.item.name));
+      const overdueTotal = overdueStudents.reduce((sum, row) => sum + row.balance.total, 0);
+      const monthPayments = data.payments.filter(row =>
+        String(row.date || row.month || "").slice(0, 7) === monthKey
+      );
+      const monthCollected = monthPayments.reduce((sum, row) => sum + (Number(row.amount) || 0), 0);
+      const monthTuitionCollected = monthPayments
+        .filter(row => String(row.type || "").toLowerCase() === "monthly fee")
+        .reduce((sum, row) => sum + (Number(row.amount) || 0), 0);
+      const eventTime = row => {
+        const recorded = Date.parse(row.recordedAt || "");
+        if (Number.isFinite(recorded)) return recorded;
+        const dated = Date.parse(`${row.date || ""}T00:00:00`);
+        return Number.isFinite(dated) ? dated : 0;
+      };
+      const activityTime = row => {
+        const recorded = Date.parse(row?.recordedAt || "");
+        return row && Number.isFinite(recorded)
+          ? new Date(recorded).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })
+          : row?.date ? `${dateText(row.date)} · time not recorded` : "No activity recorded yet";
+      };
+      const lastAttendance = data.attendance
+        .filter(row => row.status && row.status !== "Not marked")
+        .slice().sort((a, b) => eventTime(b) - eventTime(a))[0];
+      const lastPayment = data.payments.slice().sort((a, b) => eventTime(b) - eventTime(a))[0];
       const gradings = data.exams.filter(row => row.status === "Scheduled" && row.date >= isoToday).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4);
-      const activityRows = recent.length ? recent.map(row => `<div class="timeline-item"><div class="timeline-icon ${row.kind === "payment" ? "payment" : ""}">${row.kind === "payment" ? "＄" : "▣"}</div><div class="timeline-copy"><strong>${row.kind === "payment" ? "Payment Received" : "Attendance Marked"}</strong><span>${row.kind === "payment" ? `${escapeHtml(student(row.studentId)?.name || "Former student")} paid ${money(row.amount)} for ${escapeHtml(row.type)}${row.method ? ` via ${escapeHtml(row.method)}` : ""}.` : `${escapeHtml(student(row.studentId)?.name || "Former student")} marked ${escapeHtml(row.status.toLowerCase())} for class.`}</span></div><div class="timeline-time">${dateText(row.date)}</div></div>`).join("") : `<div class="empty">No activity recorded yet.</div>`;
-      return `${heading("Dojo Dashboard", "Sensei control panel &amp; real-time activity tracking", `<button class="button primary" data-action="show-add-student">＋ Add Student</button>`)}
-        <section class="quick-deck">
-          <div class="quick-deck-title"><span style="color:#ff303a">ϟ</span> SENSEI’S QUICK ACTION DECK</div>
-          <div class="quick-actions">
-            <button class="quick-action" data-go="attendance"><span class="quick-action-icon">▦</span><span class="quick-action-copy"><strong>Quick Attendance</strong><small>Mark daily registers in seconds</small></span><span class="quick-arrow">→</span></button>
-            <button class="quick-action" data-go="fees-collection"><span class="quick-action-icon">＄</span><span class="quick-action-copy"><strong>Record Payment</strong><small>Log walk-in fees instantly</small></span><span class="quick-arrow">→</span></button>
-            <button class="quick-action" data-action="show-add-student"><span class="quick-action-icon">＋</span><span class="quick-action-copy"><strong>New Registration</strong><small>Enroll a new dojo student</small></span><span class="quick-arrow">→</span></button>
+      const recentActivity = `<div class="recent-activity-grid">
+        <article class="recent-activity-card"><span class="recent-activity-icon">▣</span><div class="recent-activity-copy"><span>Last Attendance Marked</span><strong>${lastAttendance ? `${escapeHtml(student(lastAttendance.studentId)?.name || "Former student")} · ${escapeHtml(lastAttendance.status)}` : "No attendance marked yet"}</strong><small>${activityTime(lastAttendance)}</small></div></article>
+        <article class="recent-activity-card"><span class="recent-activity-icon payment">＄</span><div class="recent-activity-copy"><span>Last Payment</span><strong>${lastPayment ? `${escapeHtml(student(lastPayment.studentId)?.name || "Former student")} · ${money(lastPayment.amount)}` : "No payment recorded yet"}</strong><small>${lastPayment ? `${escapeHtml(lastPayment.type || "Payment")} · ${activityTime(lastPayment)}` : activityTime(lastPayment)}</small></div></article>
+      </div>`;
+      return `${heading("Dojo Dashboard", "Sensei control panel &amp; real-time activity tracking", "")}
+        <div class="dashboard-stats">
+          <article class="stat-card"><div class="stat-head"><span>Active students</span><span class="stat-icon" style="background:#301114;color:#ff4b55">♙</span></div><div class="stat-value">${activeStudents.length}</div><div class="stat-foot"><span class="green-text">● Active members</span></div></article>
+          <article class="stat-card"><div class="stat-head"><span>Today’s attendance</span><span class="stat-icon" style="background:#142032;color:#579bff">▣</span></div><div class="stat-value">${attendancePercent}%</div><div class="stat-foot">${presentCount} of ${activeStudents.length} active students present</div></article>
+          <article class="stat-card"><div class="stat-head"><span>Overdue fees</span><span class="stat-icon" style="background:#2a1c0b;color:#ff9f0a">ⓘ</span></div><div class="stat-value" style="color:#ff9f0a">${money(overdueTotal)}</div><div class="stat-foot">${overdueStudents.length} ${overdueStudents.length === 1 ? "student" : "students"} with unpaid fees</div></article>
+          <article class="stat-card"><div class="stat-head"><span>Blocked students</span><span class="stat-icon" style="background:#10251f;color:#00c98b">⊘</span></div><div class="stat-value" style="color:#00c98b">${blockedStudents.length}</div><div class="stat-foot">Blocked accounts</div></article>
+        </div>
+        <section class="panel dashboard-collection-panel">
+          <div class="panel-heading"><div><div class="panel-title collection-title"><span class="red-symbol">⊙</span>This Month’s Collection</div><div class="panel-subtitle">${escapeHtml(monthName)} · all fee types</div></div></div>
+          <div class="collection-metrics">
+            <div class="collection-metric"><span>Collected this month</span><strong class="positive">${money(monthCollected)}</strong></div>
+            <div class="collection-metric"><span>Payments received</span><strong>${monthPayments.length}</strong></div>
+            <div class="collection-metric"><span>Monthly tuition collected</span><strong>${money(monthTuitionCollected)}</strong></div>
           </div>
         </section>
-        <div class="dashboard-stats">
-          <article class="stat-card"><div class="stat-head"><span>Active students</span><span class="stat-icon" style="background:#301114;color:#ff4b55">♙</span></div><div class="stat-value">${data.students.length}</div><div class="stat-foot"><span class="green-text">● Active</span></div></article>
-          <article class="stat-card"><div class="stat-head"><span>Frozen students</span><span class="stat-icon" style="background:#142032;color:#579bff">◷</span></div><div class="stat-value" style="color:#3987ff">0</div><div class="stat-foot">Frozen</div></article>
-          <article class="stat-card"><div class="stat-head"><span>Blocked students</span><span class="stat-icon" style="background:#10251f;color:#00c98b">⊘</span></div><div class="stat-value" style="color:#00c98b">0</div><div class="stat-foot">Active accounts</div></article>
-          <article class="stat-card"><div class="stat-head"><span>Fees pending</span><span class="stat-icon" style="background:#2a1c0b;color:#ff9f0a">ⓘ</span></div><div class="stat-value" style="color:#ff9f0a">${money(pending)}</div><div class="stat-foot">${data.students.filter(item => !monthlyFeesPaidThrough(item.id)).length} monthly fees pending</div></article>
-          <article class="stat-card"><div class="stat-head"><span>Today’s class</span><span class="stat-icon" style="background:#242428;color:#aaaab2">▦</span></div><div class="stat-foot" style="margin-top:11px;color:#ddd">▣ &nbsp;No Class Today</div></article>
-        </div>
-        ${dashboardOverduePanel()}
-        <div class="dashboard-panels">
-          <section class="panel dashboard-panel collection-panel">
-            <div class="panel-heading"><div><div class="panel-title collection-title"><span class="red-symbol">⊙</span>Monthly Fees Since Joining</div><div class="panel-subtitle">Fees accrued from each student’s join month through ${escapeHtml(monthName)}</div></div></div>
-            <div class="collection-metrics">
-              <div class="collection-metric"><span>Collected to date</span><strong class="positive">${money(monthlyCollected)}</strong></div>
-              <div class="collection-metric"><span>Balance due</span><strong class="negative">${money(pending)}</strong></div>
-              <div class="collection-metric"><span>Scheduled to date</span><strong>${money(scheduled)}</strong></div>
-            </div>
-            <div class="collection-rate"><div class="rate-label"><span>Collection rate</span><span>${collectionRate}%</span></div><div class="rate-track"><span style="width:${collectionRate}%"></span></div><div class="rate-scale"><span>${money(monthlyCollected)}</span><span>${money(scheduled)}</span></div></div>
-          </section>
-          <section class="panel dashboard-panel today-panel">
-            <div class="today-mark">ϟ</div><h2>Today’s Class</h2>
-            <p>Mark today’s student grid. Keep track of daily attendance and class targets.</p>
-            <button class="button primary" data-go="attendance">Mark Today’s Class&nbsp; →</button>
-          </section>
-          <section class="panel dashboard-panel activity-panel">
-            <div class="panel-heading"><div class="panel-title">Recent Dojo Activity</div></div>
-            <div class="timeline">${activityRows}</div>
-          </section>
-          <section class="panel dashboard-panel grading-panel">
-            <div class="panel-heading"><div class="panel-title">Upcoming Gradings (30 Days)</div></div>
-            ${gradings.length ? `<div class="activity">${gradings.map(row => `<div class="activity-item"><div class="activity-icon" style="background:#301114;color:#ff525b">◈</div><div class="activity-copy"><strong>${escapeHtml(student(row.studentId)?.name || "Former student")}</strong><span>${escapeHtml(row.belt)} belt · ${dateText(row.date)}</span></div></div>`).join("")}</div>` : `<div class="grading-empty">No grading exams in next 30 days.<button data-go="grading">Create new Exam</button></div>`}
-          </section>
-        </div>`;
+        <section class="quick-deck dashboard-quick-actions" aria-label="Quick actions">
+          <div class="quick-deck-title">Quick Actions</div>
+          <div class="quick-actions">
+            <button class="quick-action" data-go="attendance"><span class="quick-action-icon">▦</span><span class="quick-action-copy"><strong>Attendance</strong><small>Mark today's class</small></span></button>
+            <button class="quick-action" data-go="fees-collection"><span class="quick-action-icon">＄</span><span class="quick-action-copy"><strong>Record Fee</strong><small>Log a payment</small></span></button>
+            <button class="quick-action" data-action="show-add-student"><span class="quick-action-icon">＋</span><span class="quick-action-copy"><strong>Add Student</strong><small>Register a student</small></span></button>
+          </div>
+        </section>
+        <section class="panel dashboard-activity-panel">
+          <div class="panel-heading"><div><div class="panel-title">Recent Activity</div><div class="panel-subtitle">Latest attendance mark and payment</div></div></div>
+          ${recentActivity}
+        </section>
+        ${dashboardOverduePanel(overdueStudents)}
+        <section class="panel dashboard-panel dashboard-gradings-panel">
+          <div class="panel-heading"><div class="panel-title">Upcoming Gradings (30 Days)</div></div>
+          ${gradings.length ? `<div class="activity">${gradings.map(row => `<div class="activity-item"><div class="activity-icon" style="background:#301114;color:#ff525b">◈</div><div class="activity-copy"><strong>${escapeHtml(student(row.studentId)?.name || "Former student")}</strong><span>${escapeHtml(row.belt)} belt · ${dateText(row.date)}</span></div></div>`).join("")}</div>` : `<div class="grading-empty">No grading exams in next 30 days.<button data-go="grading">Create new Exam</button></div>`}
+        </section>`;
     }
     function studentsPage() {
       if (registrationDrafts !== null) return registrationPage();
@@ -1756,7 +1791,8 @@
         location,
         batch,
         status: status === undefined ? existing?.status || "Not marked" : status,
-        note: note === undefined ? existing?.note || "" : note
+        note: note === undefined ? existing?.note || "" : note,
+        recordedAt: status === undefined ? existing?.recordedAt || null : new Date().toISOString()
       };
       if (existing) return records.map(item => item === existing ? record : item);
       return [...records, record];
@@ -2923,7 +2959,7 @@
         data = {
           ...data,
           students,
-          payments: [...data.payments, { id: Date.now(), studentId, type, amount, date, month: type === "Monthly fee" && target?.source === "monthly" && target.month ? target.month : date.slice(0, 7), method, note, examId: target?.examId }]
+          payments: [...data.payments, { id: Date.now(), studentId, type, amount, date, recordedAt: new Date().toISOString(), month: type === "Monthly fee" && target?.source === "monthly" && target.month ? target.month : date.slice(0, 7), method, note, examId: target?.examId }]
         };
         if (!save()) {
           data = previousData;
