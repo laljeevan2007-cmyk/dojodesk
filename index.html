@@ -460,6 +460,8 @@
     .badge.red { color: #ff7279; background: #301114; }
     .badge.purple { color: #ff7279; background: #321014; }
     .toast { color: #fff; background: #29292e; box-shadow: 0 8px 30px #0008; }
+    .mobile-more-toggle { display: none; }
+    .mobile-more-menu { display: contents; }
     @media (max-width: 1000px) {
       .sidebar { width: 155px; flex-basis: 155px; }
       .dashboard-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -467,20 +469,35 @@
       .growth { display: none; }
     }
     @media (max-width: 700px) {
-      .app { display: block; padding-bottom: 58px; }
-      .sidebar { position: fixed; z-index: 3; bottom: 0; left: 0; width: 100%; height: 58px; padding: 4px; border: 0; border-top: 1px solid #29292e; }
+      .app { display: block; padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+      .sidebar { position: fixed; z-index: 20; bottom: 0; left: 0; width: 100%; height: calc(64px + env(safe-area-inset-bottom)); padding: 4px 8px env(safe-area-inset-bottom); border: 0; border-top: 1px solid #29292e; background: #0c0c0f; }
       .brand, .nav-label, .sidebar-footer { display: none; }
-      nav { height: 100%; display: flex; overflow-x: auto; justify-content: flex-start; gap: 4px; }
-      .nav-item { width: auto; min-width: 70px; flex: 1 0 70px; min-height: 48px; padding: 4px; flex-direction: column; justify-content: center; gap: 2px; font-size: 10px; }
-      .nav-icon { font-size: 13px; }
+      #navigation { position: relative; height: 100%; display: flex; overflow: visible; justify-content: space-between; gap: 4px; }
+      #navigation > .nav-item, #navigation > .mobile-more-toggle { width: auto; min-width: 0; flex: 1 1 0; min-height: 52px; padding: 5px 2px; flex-direction: column; justify-content: center; gap: 3px; border-radius: 8px; color: #a7a7b0; font-size: 9px; white-space: nowrap; }
+      #navigation .nav-icon { width: auto; font-size: 17px; line-height: 1; }
+      #navigation .nav-item.active { color: #fff; background: transparent; }
+      #navigation .nav-item.active .nav-icon { color: #ff414b; }
+      .mobile-more-toggle { display: flex; align-items: center; }
+      .mobile-more-menu { display: none; }
+      .sidebar.mobile-menu-open .mobile-more-menu { position: absolute; right: 0; bottom: calc(100% + 8px); left: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 10px; border: 1px solid #303036; border-radius: 14px; background: #151519; box-shadow: 0 12px 32px #000b; }
+      #navigation .mobile-more-menu .nav-item { width: 100%; min-width: 0; min-height: 42px; padding: 8px 10px; flex-direction: row; justify-content: flex-start; gap: 9px; border-radius: 8px; color: #e7e7ec; background: #202024; text-align: left; font-size: 11px; }
+      #navigation .mobile-more-menu .nav-item.active { color: #fff; background: #ec0010; }
+      #navigation .mobile-more-menu .nav-icon { flex: 0 0 18px; font-size: 14px; }
+      #navigation .mobile-more-menu .nav-item:last-child { grid-column: 1 / -1; }
       .topbar { height: 50px; padding: 0 10px; }
       .topbar-tools { gap: 6px; }
       .language-button { display: none; }
       .profile { padding-left: 6px; font-size: 11px; }
       .profile-copy small { font-size: 9px; }
-      .content { padding: 20px 12px 25px; }
-      .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .dashboard-panels { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+      .content { padding: 18px 14px 28px; }
+      .page-heading { gap: 10px; margin-bottom: 16px; }
+      .page-heading > div { min-width: 0; }
+      .page-heading .button { flex: 0 0 auto; max-width: 130px; white-space: normal; }
+      .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .dashboard-stats > :nth-child(5) { grid-column: 1 / -1; }
+      .stat-card { min-width: 0; }
+      .dashboard-overdue-heading { align-items: flex-start; flex-direction: column; gap: 6px; padding: 13px; }
+      .dashboard-panels { gap: 10px; }
       .collection-panel, .today-panel, .activity-panel, .grading-panel { grid-column: 1; grid-row: auto; }
       .overdue-student summary { grid-template-columns: minmax(0, 1fr) auto; gap: 7px 10px; padding: 11px 12px; }
       .overdue-student-name { grid-column: 1 / -1; }
@@ -488,8 +505,11 @@
       .overdue-student-total { grid-column: 2; }
       .overdue-details { grid-template-columns: minmax(0, 1fr); padding: 12px; }
       .overdue-wa-actions { grid-column: 1; align-items: flex-start; flex-direction: column; }
-      .quick-actions { grid-template-columns: 1fr; gap: 6px; }
-      .quick-action { min-height: 54px; }
+      .quick-deck { padding: 12px; }
+      .quick-actions { grid-template-columns: 1fr; gap: 7px; }
+      .quick-action { min-height: 52px; padding: 8px 10px; }
+      .quick-action-copy strong { font-size: 13px; }
+      .quick-action-copy small { font-size: 10px; }
       h1 { font-size: 24px; }
       .subtitle { font-size: 12px; }
       .stat-card { min-height: 112px; padding: 14px; }
@@ -526,6 +546,15 @@
       .detail-info-grid { grid-template-columns: 1fr; }
       .student-edit-panel { padding: 15px; }
       .student-edit-actions .button { flex: 1; }
+    }
+    @media (max-width: 380px) {
+      .topbar { padding-right: 8px; padding-left: 8px; }
+      .topbar-button { min-height: 30px; padding: 5px 8px; font-size: 10px; }
+      .profile-copy { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .profile-copy small { overflow: hidden; text-overflow: ellipsis; }
+      .content { padding-right: 11px; padding-left: 11px; }
+      .stat-card { padding: 12px; }
+      .stat-head { font-size: 9px; }
     }
     .fee-ledger-toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 760px; }
     .fee-ledger-toolbar .button { min-height: 36px; font-size: 11px; }
@@ -779,16 +808,19 @@
       <div class="nav-label">MENU</div>
       <nav id="navigation">
         <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
-        <button class="nav-item" data-page="dojo-locations"><span class="nav-icon">⌂</span>Dojo Locations</button>
         <button class="nav-item" data-page="students"><span class="nav-icon">♙</span>Students</button>
         <button class="nav-item" data-page="fees-collection"><span class="nav-icon">▤</span>Fees Collection</button>
-        <button class="nav-item" data-page="fee-structures"><span class="nav-icon">▱</span>Fee Structures</button>
         <button class="nav-item" data-page="attendance"><span class="nav-icon">▣</span>Attendance</button>
-        <button class="nav-item" data-page="grading"><span class="nav-icon">♙</span>Grading</button>
-        <button class="nav-item" data-page="stocks-inventory"><span class="nav-icon">⬡</span>Stocks &amp; Inventory</button>
-        <button class="nav-item" data-page="accounts"><span class="nav-icon">⌁</span>Accounts</button>
-        <button class="nav-item" data-page="message-history"><span class="nav-icon">◉</span>WhatsApp Reminders</button>
-        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+        <button class="nav-item mobile-more-toggle" type="button" aria-expanded="false" aria-controls="mobile-more-menu" data-mobile-menu-toggle><span class="nav-icon">•••</span>More</button>
+        <div class="mobile-more-menu" id="mobile-more-menu">
+          <button class="nav-item" data-page="dojo-locations"><span class="nav-icon">⌂</span>Dojo Locations</button>
+          <button class="nav-item" data-page="fee-structures"><span class="nav-icon">▱</span>Fee Structures</button>
+          <button class="nav-item" data-page="grading"><span class="nav-icon">♙</span>Grading</button>
+          <button class="nav-item" data-page="stocks-inventory"><span class="nav-icon">⬡</span>Stocks &amp; Inventory</button>
+          <button class="nav-item" data-page="accounts"><span class="nav-icon">⌁</span>Accounts</button>
+          <button class="nav-item" data-page="message-history"><span class="nav-icon">◉</span>WhatsApp Reminders</button>
+          <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+        </div>
       </nav>
       <div class="sidebar-footer"><button class="nav-item" data-page="sign-out"><span class="nav-icon">⇥</span>Sign Out</button></div>
     </aside>
@@ -1274,6 +1306,11 @@
       const aliases = { fees: "fees-collection", exams: "grading" };
       activePage = aliases[page] || page;
       document.querySelectorAll("#navigation .nav-item").forEach(button => button.classList.toggle("active", button.dataset.page === activePage));
+      const moreToggle = document.querySelector("[data-mobile-menu-toggle]");
+      const morePages = ["dojo-locations", "fee-structures", "grading", "stocks-inventory", "accounts", "message-history", "settings"];
+      moreToggle.classList.toggle("active", morePages.includes(activePage));
+      moreToggle.setAttribute("aria-expanded", "false");
+      document.querySelector(".sidebar").classList.remove("mobile-menu-open");
       render();
     }
     function heading(title, subtitle, action) {
@@ -2996,6 +3033,17 @@
       });
     }
     document.addEventListener("click", event => {
+      const moreToggle = event.target.closest("[data-mobile-menu-toggle]");
+      if (moreToggle) {
+        const sidebar = document.querySelector(".sidebar");
+        const isOpen = sidebar.classList.toggle("mobile-menu-open");
+        moreToggle.setAttribute("aria-expanded", String(isOpen));
+        return;
+      }
+      if (!event.target.closest(".sidebar")) {
+        document.querySelector(".sidebar").classList.remove("mobile-menu-open");
+        document.querySelector("[data-mobile-menu-toggle]").setAttribute("aria-expanded", "false");
+      }
       const nav = event.target.closest("[data-page]");
       if (nav) {
         if (editingStudentId !== null && !window.confirm("Discard unsaved student changes?")) return;
